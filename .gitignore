@@ -3,3 +3,6 @@ __pycache__/
 .DS_Store
 local_server_readme.md
 deploy.env
+# 手持ちのフォント（再配布できないものもあるので公開しない）
+my_fonts/*
+!my_fonts/.gitkeep

@@ -1,7 +1,9 @@
 [
-  {"name": "Yuji Syuku", "url": "https://raw.githubusercontent.com/google/fonts/main/ofl/yujisyuku/YujiSyuku-Regular.ttf"},
-  {"name": "Yuji Boku",  "url": "https://raw.githubusercontent.com/google/fonts/main/ofl/yujiboku/YujiBoku-Regular.ttf"},
-  {"name": "Yuji Mai",   "url": "https://raw.githubusercontent.com/google/fonts/main/ofl/yujimai/YujiMai-Regular.ttf"},
-  {"name": "Zen Kurenaido", "url": "https://raw.githubusercontent.com/google/fonts/main/ofl/zenkurenaido/ZenKurenaido-Regular.ttf"},
-  {"name": "Potta One", "url": "https://raw.githubusercontent.com/google/fonts/main/ofl/pottaone/PottaOne-Regular.ttf"}
+  {"name": "佑字 肅", "url": "https://raw.githubusercontent.com/google/fonts/main/ofl/yujisyuku/YujiSyuku-Regular.ttf"},
+  {"name": "佑字 朴",  "url": "https://raw.githubusercontent.com/google/fonts/main/ofl/yujiboku/YujiBoku-Regular.ttf"},
+  {"name": "佑字 舞",   "url": "https://raw.githubusercontent.com/google/fonts/main/ofl/yujimai/YujiMai-Regular.ttf"},
+  {"name": "ZEN紅道", "url": "https://raw.githubusercontent.com/google/fonts/main/ofl/zenkurenaido/ZenKurenaido-Regular.ttf"},
+  {"name": "Potta One", "url": "https://raw.githubusercontent.com/google/fonts/main/ofl/pottaone/PottaOne-Regular.ttf"},
+  {"name": "白舟行書御祝", "file": "my_fonts/hkgyoiw.ttf"},
+  {"name": "玉ねぎ楷書「激」", "file": "my_fonts/玉ねぎ楷書激無料版v7改.ttf"}
 ]

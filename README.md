@@ -45,6 +45,22 @@ docker compose up -d --build
 - 最後の行以外は行末に `,` が要る（JSONの決まり）
 - フォントは `docker build` のときにダウンロードしてイメージに入れる。動いている間はネットに出ない
 
+### 手持ちの ttf / otf を使う
+
+1. フォントファイルを `my_fonts/` に置く
+2. `fonts.json` に `url` の代わりに `file` で1行足す
+
+   ```json
+   {"name": "手持ちのフォント", "file": "my_fonts/MyBrush.ttf"}
+   ```
+
+3. `docker compose up -d --build`
+
+- `my_fonts/` の中身は `.gitignore` で git に入れない（再配布できないフォントが多いため）。clone しただけの環境では、`file` のフォントは一覧に出ないだけでエラーにはならない
+- 日本語のファイル名でもよい
+- 収録している字が少ないフォントでは、入っていない字を入力するとエラーで知らせる
+- `make check` で `fonts.json` の書き間違い（`file` を `url` と書いた、ファイルが無い など）を確かめられる
+
 ## 設定の変更
 
 文字色・文字サイズ（1文字約400px）・字の間隔・余白は `app.py` の先頭にある定数で変えられる。

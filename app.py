@@ -33,12 +33,16 @@ ALLOWED = re.compile(r"^[\u3041-\u3096\u30A1-\u30FA\u30FC\u3005\u301C\uFF5E\u340
 
 # ===== フォント =====
 def load_font_list():
-    """fonts.json のうち、実際にファイルがあるものだけを返す {表示名: パス}。"""
+    """fonts.json のうち、実際にファイルがあるものだけを返す {表示名: パス}。
+    url の行はダウンロード済みの fonts/ を、file の行はアプリからの相対パスを見る。"""
     with open(FONTS_JSON, encoding="utf-8") as f:
         entries = json.load(f)
     fonts = {}
     for e in entries:
-        path = os.path.join(FONT_DIR, os.path.basename(e["url"]))
+        if "file" in e:
+            path = os.path.join(BASE_DIR, unicodedata.normalize("NFC", e["file"]))
+        else:
+            path = os.path.join(FONT_DIR, os.path.basename(e["url"]))
         if os.path.exists(path):
             fonts[e["name"]] = path
     return fonts
@@ -51,8 +55,10 @@ def get_font(path):
 
 # ===== 描画 =====
 def has_glyph(font, ch):
-    """フォントにその字があるか（無い字は私用領域の字と同じ豆腐になることで判定）。"""
-    return bytes(font.getmask(ch)) != bytes(font.getmask("\ue000"))
+    """フォントにその字があるか。
+    無い字は私用領域の字と同じ豆腐になるか、何も描かれない（収録字の少ないフォント）ことで判定。"""
+    mask = font.getmask(ch)
+    return mask.getbbox() is not None and bytes(mask) != bytes(font.getmask("\ue000"))
 
 
 def resolve_char(font, ch):
