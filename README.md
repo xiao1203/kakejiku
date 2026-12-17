@@ -2,15 +2,15 @@
 
 入力した1〜5文字を毛筆フォントで縦書きにし、背景透過のPNGで保存するアプリ（Streamlit）。
 
-## 起動
+## 起動（Mac）
 
 ```sh
-docker compose up -d --build
+docker compose up -d --build   # または make up
 ```
 
-ブラウザで http://192.168.2.111:8090 を開く。
+ブラウザで http://localhost:8090 を開く。
 
-止めるとき：`docker compose down`
+止めるとき：`docker compose down`（または `make down`）
 
 ## 使い方
 
@@ -58,4 +58,6 @@ docker compose up -d --build
 | `fonts.json` | フォントの名前とダウンロード先 |
 | `requirements.txt` | Pythonのライブラリ |
 | `Dockerfile` | イメージの作り方（ここで fonts.json のフォントを取ってくる） |
-| `docker-compose.yml` | ポート 8090、`restart: unless-stopped` |
+| `docker-compose.yml` | ポート（既定 8090、`.env` で変更）、ヘルスチェック、`restart: unless-stopped` |
+| `.env.example` | `.env` の見本（公開するアドレスとポート。無ければ 0.0.0.0:8090） |
+| `Makefile` | `make up` / `make down` / `make logs` / `make check` |

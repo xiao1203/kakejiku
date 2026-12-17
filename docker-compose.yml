@@ -1,6 +1,14 @@
 services:
-  kakejiku:
+  app:
     build: .
+    image: kakejiku:latest
+    # 既定は全インターフェースの 8090。変えるときは .env で BIND_ADDRESS / APP_PORT を指定する
     ports:
-      - "8090:8090"
+      - "${BIND_ADDRESS:-0.0.0.0}:${APP_PORT:-8090}:8090"
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:8090/_stcore/health')"]
+      interval: 30s
+      timeout: 5s
+      start_period: 15s
+      retries: 3
     restart: unless-stopped

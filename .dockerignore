@@ -1,0 +1,7 @@
+.git
+.env
+.env.*
+scripts
+README.md
+**/__pycache__
+.DS_Store
